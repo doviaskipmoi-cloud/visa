@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,6 +16,7 @@ body {
     font-family: Arial, sans-serif;
     background: #f2f5f8;
     color: #263238;
+    line-height: 1.6;
 }
 
 header {
@@ -34,6 +34,7 @@ header p {
     margin-top: 8px;
     font-size: 14px;
     color: #e2f5e9;
+    max-width: 760px;
 }
 
 .hero {
@@ -51,8 +52,9 @@ header p {
 }
 
 .hero p {
-    max-width: 600px;
-    line-height: 1.6;
+    max-width: 680px;
+    line-height: 1.65;
+    margin-bottom: 10px;
 }
 
 .container {
@@ -64,14 +66,18 @@ header p {
 .notice {
     background: #fff4d8;
     border-left: 5px solid #e5a000;
-    padding: 16px;
+    padding: 18px;
     border-radius: 5px;
     margin-bottom: 22px;
-    line-height: 1.6;
+    line-height: 1.65;
     font-size: 14px;
 }
 
-.form-card {
+.notice p + p {
+    margin-top: 10px;
+}
+
+.form-card, .terms-card {
     background: white;
     padding: 28px;
     border-radius: 12px;
@@ -88,6 +94,12 @@ header p {
 
 .section-title:first-child {
     margin-top: 0;
+}
+
+.section-intro {
+    font-size: 14px;
+    color: #4f5f68;
+    margin-bottom: 16px;
 }
 
 .grid {
@@ -145,13 +157,17 @@ textarea {
     margin-top: 7px;
 }
 
+.consent-group {
+    margin: 22px 0;
+}
+
 .consent {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    margin: 22px 0;
+    margin-bottom: 14px;
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
 .consent input {
@@ -159,7 +175,30 @@ textarea {
     margin-top: 3px;
 }
 
-button {
+.consent label {
+    font-weight: normal;
+    margin-bottom: 0;
+}
+
+.terms-link {
+    color: #087443;
+    font-weight: bold;
+    text-decoration: underline;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 13px;
+    display: inline;
+    width: auto;
+}
+
+.terms-link:hover {
+    color: #004b32;
+    background: none;
+}
+
+button.submit-btn, button.back-btn {
     width: 100%;
     border: none;
     background: #087443;
@@ -171,7 +210,7 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+button.submit-btn:hover, button.back-btn:hover {
     background: #005c35;
 }
 
@@ -185,13 +224,54 @@ button:hover {
     line-height: 1.7;
 }
 
+#result p + p {
+    margin-top: 8px;
+}
+
+#termsPage {
+    display: none;
+}
+
+.terms-card h1 {
+    color: #087443;
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+.terms-highlight {
+    background: #fff4d8;
+    border-left: 5px solid #e5a000;
+    padding: 16px;
+    border-radius: 6px;
+    margin: 16px 0 22px;
+    font-weight: bold;
+    color: #263238;
+}
+
+.terms-card h2 {
+    color: #087443;
+    font-size: 18px;
+    margin: 20px 0 8px;
+}
+
+.terms-card p {
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #37474f;
+}
+
+.back-btn {
+    margin-top: 22px;
+}
+
 footer {
     background: #10251c;
     color: #d4e2d9;
     text-align: center;
-    padding: 25px 15px;
+    padding: 28px 15px;
     font-size: 13px;
     line-height: 1.8;
+    margin-top: 40px;
 }
 
 footer a {
@@ -208,7 +288,7 @@ footer a {
         font-size: 28px;
     }
 
-    .form-card {
+    .form-card, .terms-card {
         padding: 20px;
     }
 }
@@ -219,204 +299,271 @@ footer a {
 
 <header>
     <div class="brand">ZIMBABWE VISA SERVICES</div>
-    <p>Visa application preparation and travel information</p>
+    <p>Independent visa application preparation, travel checklist guidance, and supporting document organization for international visitors planning travel to Zimbabwe.</p>
 </header>
 
 <section class="hero">
     <h1>Zimbabwe Visa Application</h1>
-    <p>Prepare your visa application details and supporting documents for your planned visit to Zimbabwe.</p>
+    <p>Prepare your visa application details, itinerary notes, passport records, and supporting documents in one organized draft before visiting official immigration channels or embassies.</p>
+    <p>Whether you are traveling for tourism, business meetings, short transit, or studies, reviewing your information carefully ahead of time helps reduce avoidable mistakes and delays.</p>
 </section>
 
 <main class="container">
 
-<div class="notice">
-    <strong>Important notice:</strong> This is an independent visa application preparation website. It is not operated by the Government of Zimbabwe or the Department of Immigration. Submission here does not constitute an official visa application or guarantee visa approval. Verify requirements and apply through the official Zimbabwe immigration channels.
-    <br><br>
-    Official website: <a href="https://www.evisa.gov.zw/" target="_blank" rel="noopener">Zimbabwe eVisa portal</a>
+<div id="applicationPage">
+
+    <div class="notice">
+        <strong>Important notice:</strong> This is an independent visa application preparation website. It is NOT operated by the Government of Zimbabwe or the Department of Immigration. Submission here does NOT constitute an official visa application or guarantee visa approval. Verify requirements and apply through the official Zimbabwe immigration channels.
+        <p>Before entering personal details, passport numbers, travel dates, or supporting files into any online form, review our Terms and Conditions and make sure you understand how information is handled in your browser and on external websites.</p>
+    </div>
+
+    <div class="form-card">
+
+        <form id="visaForm">
+
+            <h2 class="section-title">01. Visa Information</h2>
+            <p class="section-intro">Select the category of travel that best matches your planned trip to Zimbabwe and enter your current nationality as shown on your travel document.</p>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Visa Type *</label>
+                    <select name="visaType" required>
+                        <option value="">Select visa type</option>
+                        <option>Holiday / Tourist</option>
+                        <option>Business</option>
+                        <option>Transit</option>
+                        <option>Study</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Nationality *</label>
+                    <input name="nationality" required placeholder="Enter your nationality">
+                </div>
+            </div>
+
+            <h2 class="section-title">02. Personal Information</h2>
+            <p class="section-intro">Provide your full legal personal details and active contact information so your draft application summary matches your official travel records.</p>
+
+            <div class="grid">
+                <div class="field">
+                    <label>First Name *</label>
+                    <input name="firstName" required>
+                </div>
+
+                <div class="field">
+                    <label>Last Name *</label>
+                    <input name="lastName" required>
+                </div>
+
+                <div class="field">
+                    <label>Date of Birth *</label>
+                    <input type="date" name="dob" required>
+                </div>
+
+                <div class="field">
+                    <label>Gender</label>
+                    <select name="gender">
+                        <option value="">Select gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Email Address *</label>
+                    <input type="email" name="email" required>
+                </div>
+
+                <div class="field">
+                    <label>Phone Number *</label>
+                    <input type="tel" name="phone" required>
+                </div>
+            </div>
+
+            <h2 class="section-title">03. Passport Information</h2>
+            <p class="section-intro">Enter accurate passport details and double-check issue and expiration dates to ensure your passport remains valid for your entire planned stay.</p>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Passport Number *</label>
+                    <input name="passport" required autocomplete="off">
+                </div>
+
+                <div class="field">
+                    <label>Passport Issuing Country *</label>
+                    <input name="passportCountry" required>
+                </div>
+
+                <div class="field">
+                    <label>Passport Issue Date</label>
+                    <input type="date" name="issueDate">
+                </div>
+
+                <div class="field">
+                    <label>Passport Expiry Date *</label>
+                    <input type="date" name="expiryDate" required>
+                </div>
+            </div>
+
+            <h2 class="section-title">04. Travel Information</h2>
+            <p class="section-intro">Share your intended arrival and departure dates, where you plan to stay, your primary city or region of visit, and a clear summary of your trip purpose.</p>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Intended Arrival Date *</label>
+                    <input type="date" name="arrival" required>
+                </div>
+
+                <div class="field">
+                    <label>Intended Departure Date *</label>
+                    <input type="date" name="departure" required>
+                </div>
+
+                <div class="field">
+                    <label>Accommodation in Zimbabwe</label>
+                    <input name="accommodation" placeholder="Hotel or accommodation">
+                </div>
+
+                <div class="field">
+                    <label>Destination City</label>
+                    <select name="destination">
+                        <option value="">Select destination</option>
+                        <option>Harare</option>
+                        <option>Bulawayo</option>
+                        <option>Victoria Falls</option>
+                        <option>Mutare</option>
+                        <option>Gweru</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Purpose of Visit *</label>
+                <textarea name="purpose" required placeholder="Briefly explain the purpose of your visit"></textarea>
+            </div>
+
+            <h2 class="section-title">05. Supporting Documents</h2>
+            <p class="section-intro">Gather clear, legible copies of your passport bio page, applicant photograph, and any supporting letters, bookings, or travel records you may need for your application.</p>
+
+            <div class="field">
+                <label>Passport Copy</label>
+                <div class="upload-box">
+                    <input type="file" name="passportCopy" accept=".jpg,.jpeg,.png,.pdf">
+                    <p class="small">PDF, JPG or PNG files — ensure all text and MRZ lines are clear and readable</p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Applicant Photograph</label>
+                <div class="upload-box">
+                    <input type="file" name="photo" accept=".jpg,.jpeg,.png">
+                    <p class="small">JPG or PNG files — use a recent, clear photograph without heavy shadows or filters</p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Additional Supporting Documents</label>
+                <div class="upload-box">
+                    <input type="file" name="documents" accept=".jpg,.jpeg,.png,.pdf" multiple>
+                    <p class="small">Upload relevant supporting documents if required (such as itinerary, hotel booking, or invitation notes)</p>
+                </div>
+            </div>
+
+            <div class="consent-group">
+                <div class="consent">
+                    <input type="checkbox" id="termsAccept" required>
+                    <label for="termsAccept">
+                        I accept the
+                        <button type="button" class="terms-link" id="openTermsLink">Terms and Conditions</button>.
+                    </label>
+                </div>
+
+                <div class="consent">
+                    <input type="checkbox" id="consent" required>
+                    <label for="consent">
+                        I confirm that the information I have entered is accurate and understand that this website is an independent preparation service, not an official Zimbabwe government visa portal.
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Application Details</button>
+
+            <div id="result">
+                <h3>Form completed</h3>
+                <p>Your details have been checked in this browser, but have not been transmitted or saved to a server.</p>
+                <p>Please continue through the official Zimbabwe eVisa portal for the actual application process and verify all current entry rules, fees, and eligibility requirements directly with official authorities.</p>
+                <p><a href="https://www.evisa.gov.zw/" target="_blank" rel="noopener">Continue to official Zimbabwe eVisa</a></p>
+            </div>
+
+        </form>
+    </div>
+
 </div>
 
-<div class="form-card">
+<div id="termsPage">
+    <div class="terms-card">
+        <h1>Terms and Conditions</h1>
+        <p>Please read these Terms and Conditions carefully before using this visa application preparation page or submitting any information.</p>
 
-<form id="visaForm">
+        <div class="terms-highlight">
+            apply at your on accord be carefully of what you summit , this may be or may it be used against your consent, please apply at ur own risk
+        </div>
 
-<h2 class="section-title">01. Visa Information</h2>
+        <h2>1. Voluntary Use & Personal Responsibility</h2>
+        <p>You choose to access and use this site voluntarily and at your own discretion. Nothing on this website compels you to enter personal data, travel records, or document files, and you alone are responsible for verifying whether this preparation page suits your needs.</p>
 
-<div class="grid">
-    <div class="field">
-        <label>Visa Type *</label>
-        <select name="visaType" required>
-            <option value="">Select visa type</option>
-            <option>Holiday / Tourist</option>
-            <option>Business</option>
-            <option>Transit</option>
-            <option>Study</option>
-            <option>Other</option>
-        </select>
-    </div>
+        <h2>2. Caution Regarding Submitted Information</h2>
+        <p>Be careful of what you submit. Sensitive personal data—including your full name, date of birth, contact details, passport number, travel itinerary, and uploaded files—carries privacy and security considerations whenever entered into a computer or browser environment. Avoid sharing unnecessary or overly sensitive information if you are unsure of the environment or device security.</p>
 
-    <div class="field">
-        <label>Nationality *</label>
-        <input name="nationality" required placeholder="Enter your nationality">
-    </div>
-</div>
+        <h2>3. No Guarantee Against Misuse or Unintended Consequences</h2>
+        <p>You acknowledge that information entered or handled in connection with forms, devices, networks, or third-party links may be or may it be used against your consent, or exposed through factors beyond the control of this page. By proceeding, you accept full responsibility and agree that you apply at your own risk.</p>
 
-<h2 class="section-title">02. Personal Information</h2>
+        <h2>4. Independent Preparation Notice</h2>
+        <p>This website is an independent preparation layout and is not affiliated with, endorsed by, or connected to the Government of Zimbabwe, its embassies, or the Department of Immigration. Completing this form does not submit an official visa application, reserve appointments, or guarantee approval or entry.</p>
 
-<div class="grid">
-    <div class="field">
-        <label>First Name *</label>
-        <input name="firstName" required>
-    </div>
-
-    <div class="field">
-        <label>Last Name *</label>
-        <input name="lastName" required>
-    </div>
-
-    <div class="field">
-        <label>Date of Birth *</label>
-        <input type="date" name="dob" required>
-    </div>
-
-    <div class="field">
-        <label>Gender</label>
-        <select name="gender">
-            <option value="">Select gender</option>
-            <option>Male</option>
-            <option>Female</option>
-            <option>Other</option>
-        </select>
-    </div>
-
-    <div class="field">
-        <label>Email Address *</label>
-        <input type="email" name="email" required>
-    </div>
-
-    <div class="field">
-        <label>Phone Number *</label>
-        <input type="tel" name="phone" required>
+        <button type="button" class="back-btn" id="backToFormBtn">Back to Application Form</button>
     </div>
 </div>
 
-<h2 class="section-title">03. Passport Information</h2>
-
-<div class="grid">
-    <div class="field">
-        <label>Passport Number *</label>
-        <input name="passport" required autocomplete="off">
-    </div>
-
-    <div class="field">
-        <label>Passport Issuing Country *</label>
-        <input name="passportCountry" required>
-    </div>
-
-    <div class="field">
-        <label>Passport Issue Date</label>
-        <input type="date" name="issueDate">
-    </div>
-
-    <div class="field">
-        <label>Passport Expiry Date *</label>
-        <input type="date" name="expiryDate" required>
-    </div>
-</div>
-
-<h2 class="section-title">04. Travel Information</h2>
-
-<div class="grid">
-    <div class="field">
-        <label>Intended Arrival Date *</label>
-        <input type="date" name="arrival" required>
-    </div>
-
-    <div class="field">
-        <label>Intended Departure Date *</label>
-        <input type="date" name="departure" required>
-    </div>
-
-    <div class="field">
-        <label>Accommodation in Zimbabwe</label>
-        <input name="accommodation" placeholder="Hotel or accommodation">
-    </div>
-
-    <div class="field">
-        <label>Destination City</label>
-        <select name="destination">
-            <option value="">Select destination</option>
-            <option>Harare</option>
-            <option>Bulawayo</option>
-            <option>Victoria Falls</option>
-            <option>Mutare</option>
-            <option>Gweru</option>
-            <option>Other</option>
-        </select>
-    </div>
-</div>
-
-<div class="field">
-    <label>Purpose of Visit *</label>
-    <textarea name="purpose" required placeholder="Briefly explain the purpose of your visit"></textarea>
-</div>
-
-<h2 class="section-title">05. Supporting Documents</h2>
-
-<div class="field">
-    <label>Passport Copy</label>
-    <div class="upload-box">
-        <input type="file" name="passportCopy" accept=".jpg,.jpeg,.png,.pdf">
-        <p class="small">PDF, JPG or PNG files</p>
-    </div>
-</div>
-
-<div class="field">
-    <label>Applicant Photograph</label>
-    <div class="upload-box">
-        <input type="file" name="photo" accept=".jpg,.jpeg,.png">
-        <p class="small">JPG or PNG files</p>
-    </div>
-</div>
-
-<div class="field">
-    <label>Additional Supporting Documents</label>
-    <div class="upload-box">
-        <input type="file" name="documents" accept=".jpg,.jpeg,.png,.pdf" multiple>
-        <p class="small">Upload relevant supporting documents if required</p>
-    </div>
-</div>
-
-<div class="consent">
-    <input type="checkbox" id="consent" required>
-    <label for="consent">
-        I confirm that the information I have entered is accurate and understand that this website is an independent preparation service, not an official Zimbabwe government visa portal.
-    </label>
-</div>
-
-<button type="submit">Submit Application Details</button>
-
-<div id="result">
-    <h3>Form completed</h3>
-    <p>Your details have been checked in this browser, but have not been transmitted or saved to a server.</p>
-    <p>Please continue through the official Zimbabwe eVisa portal for the actual application process.</p>
-    <p><a href="https://www.evisa.gov.zw/" target="_blank" rel="noopener">Continue to official Zimbabwe eVisa</a></p>
-</div>
-
-</form>
-</div>
 </main>
 
 <footer>
     <strong>Zimbabwe Visa Services</strong><br>
-    Independent visa application preparation website.<br>
-    Not affiliated with the Government of Zimbabwe.<br>
-    Official immigration portal:
-    <a href="https://www.evisa.gov.zw/" target="_blank" rel="noopener">evisa.gov.zw</a>
+    Independent visa application preparation website for organizing travel details prior to official submission.<br>
+    Not affiliated with the Government of Zimbabwe or any official immigration authority.<br>
+    Always double-check passport validity, visa rules, and supporting document checklists before traveling.<br>
+    Official immigration portal: <a href="https://www.evisa.gov.zw/" target="_blank" rel="noopener">https://www.evisa.gov.zw/</a>
 </footer>
 
 <script>
+const applicationPage = document.getElementById("applicationPage");
+const termsPage = document.getElementById("termsPage");
+const openTermsLink = document.getElementById("openTermsLink");
+const backToFormBtn = document.getElementById("backToFormBtn");
+
+openTermsLink.addEventListener("click", function() {
+    applicationPage.style.display = "none";
+    termsPage.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+backToFormBtn.addEventListener("click", function() {
+    termsPage.style.display = "none";
+    applicationPage.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
 document.getElementById("visaForm").addEventListener("submit", function(e) {
     e.preventDefault();
+
+    if (!document.getElementById("termsAccept").checked) {
+        alert("Please accept the Terms and Conditions before continuing.");
+        return;
+    }
 
     const arrival = new Date(this.arrival.value);
     const departure = new Date(this.departure.value);
