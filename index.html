@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zimbabwe Visa Application</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f5f8;
+    color: #263238;
+}
+
+header {
+    background: linear-gradient(120deg, #087443, #004b32);
+    color: white;
+    padding: 25px 6%;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+header p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #e2f5e9;
+}
+
+.hero {
+    background: linear-gradient(120deg, #087443dd, #111b18dd),
+    url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1500&q=80");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 65px 7%;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 14px;
+}
+
+.hero p {
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 15px;
+}
+
+.notice {
+    background: #fff4d8;
+    border-left: 5px solid #e5a000;
+    padding: 16px;
+    border-radius: 5px;
+    margin-bottom: 22px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.form-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px #0000000d;
+}
+
+.section-title {
+    color: #087443;
+    font-size: 19px;
+    margin: 25px 0 17px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5e9ed;
+}
+
+.section-title:first-child {
+    margin-top: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd4da;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #087443;
+    box-shadow: 0 0 0 2px #08744318;
+}
+
+textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.upload-box {
+    border: 2px dashed #b9c9c0;
+    padding: 17px;
+    border-radius: 7px;
+    background: #f8fbf9;
+}
+
+.upload-box input {
+    border: none;
+    padding: 5px 0;
+}
+
+.small {
+    font-size: 12px;
+    color: #66756d;
+    margin-top: 7px;
+}
+
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 22px 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.consent input {
+    width: auto;
+    margin-top: 3px;
+}
+
+button {
+    width: 100%;
+    border: none;
+    background: #087443;
+    color: white;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #005c35;
+}
+
+#result {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    background: #e9f7ef;
+    color: #075d34;
+    line-height: 1.7;
+}
+
+footer {
+    background: #10251c;
+    color: #d4e2d9;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer a {
+    color: #a8e4bd;
+}
+
+@media(max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">ZIMBABWE VISA SERVICES</div>
+    <p>Visa application preparation and travel information</p>
+</header>
+
+<section class="hero">
+    <h1>Zimbabwe Visa Application</h1>
+    <p>Prepare your visa application details and supporting documents for your planned visit to Zimbabwe.</p>
+</section>
+
+<main class="container">
+
+<div class="notice">
+    <strong>Important notice:</strong> This is an independent visa application preparation website. It is not operated by the Government of Zimbabwe or the Department of Immigration. Submission here does not constitute an official visa application or guarantee visa approval. Verify requirements and apply through the official Zimbabwe immigration channels.
+    <br><br>
+    Official website: <a href="https://www.evisa.gov.zw/" target="_blank" rel="noopener">Zimbabwe eVisa portal</a>
+</div>
+
+<div class="form-card">
+
+<form id="visaForm">
+
+<h2 class="section-title">01. Visa Information</h2>
+
+<div class="grid">
+    <div class="field">
+        <label>Visa Type *</label>
+        <select name="visaType" required>
+            <option value="">Select visa type</option>
+            <option>Holiday / Tourist</option>
+            <option>Business</option>
+            <option>Transit</option>
+            <option>Study</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label>Nationality *</label>
+        <input name="nationality" required placeholder="Enter your nationality">
+    </div>
+</div>
+
+<h2 class="section-title">02. Personal Information</h2>
+
+<div class="grid">
+    <div class="field">
+        <label>First Name *</label>
+        <input name="firstName" required>
+    </div>
+
+    <div class="field">
+        <label>Last Name *</label>
+        <input name="lastName" required>
+    </div>
+
+    <div class="field">
+        <label>Date of Birth *</label>
+        <input type="date" name="dob" required>
+    </div>
+
+    <div class="field">
+        <label>Gender</label>
+        <select name="gender">
+            <option value="">Select gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label>Email Address *</label>
+        <input type="email" name="email" required>
+    </div>
+
+    <div class="field">
+        <label>Phone Number *</label>
+        <input type="tel" name="phone" required>
+    </div>
+</div>
+
+<h2 class="section-title">03. Passport Information</h2>
+
+<div class="grid">
+    <div class="field">
+        <label>Passport Number *</label>
+        <input name="passport" required autocomplete="off">
+    </div>
+
+    <div class="field">
+        <label>Passport Issuing Country *</label>
+        <input name="passportCountry" required>
+    </div>
+
+    <div class="field">
+        <label>Passport Issue Date</label>
+        <input type="date" name="issueDate">
+    </div>
+
+    <div class="field">
+        <label>Passport Expiry Date *</label>
+        <input type="date" name="expiryDate" required>
+    </div>
+</div>
+
+<h2 class="section-title">04. Travel Information</h2>
+
+<div class="grid">
+    <div class="field">
+        <label>Intended Arrival Date *</label>
+        <input type="date" name="arrival" required>
+    </div>
+
+    <div class="field">
+        <label>Intended Departure Date *</label>
+        <input type="date" name="departure" required>
+    </div>
+
+    <div class="field">
+        <label>Accommodation in Zimbabwe</label>
+        <input name="accommodation" placeholder="Hotel or accommodation">
+    </div>
+
+    <div class="field">
+        <label>Destination City</label>
+        <select name="destination">
+            <option value="">Select destination</option>
+            <option>Harare</option>
+            <option>Bulawayo</option>
+            <option>Victoria Falls</option>
+            <option>Mutare</option>
+            <option>Gweru</option>
+            <option>Other</option>
+        </select>
+    </div>
+</div>
+
+<div class="field">
+    <label>Purpose of Visit *</label>
+    <textarea name="purpose" required placeholder="Briefly explain the purpose of your visit"></textarea>
+</div>
+
+<h2 class="section-title">05. Supporting Documents</h2>
+
+<div class="field">
+    <label>Passport Copy</label>
+    <div class="upload-box">
+        <input type="file" name="passportCopy" accept=".jpg,.jpeg,.png,.pdf">
+        <p class="small">PDF, JPG or PNG files</p>
+    </div>
+</div>
+
+<div class="field">
+    <label>Applicant Photograph</label>
+    <div class="upload-box">
+        <input type="file" name="photo" accept=".jpg,.jpeg,.png">
+        <p class="small">JPG or PNG files</p>
+    </div>
+</div>
+
+<div class="field">
+    <label>Additional Supporting Documents</label>
+    <div class="upload-box">
+        <input type="file" name="documents" accept=".jpg,.jpeg,.png,.pdf" multiple>
+        <p class="small">Upload relevant supporting documents if required</p>
+    </div>
+</div>
+
+<div class="consent">
+    <input type="checkbox" id="consent" required>
+    <label for="consent">
+        I confirm that the information I have entered is accurate and understand that this website is an independent preparation service, not an official Zimbabwe government visa portal.
+    </label>
+</div>
+
+<button type="submit">Submit Application Details</button>
+
+<div id="result">
+    <h3>Form completed</h3>
+    <p>Your details have been checked in this browser, but have not been transmitted or saved to a server.</p>
+    <p>Please continue through the official Zimbabwe eVisa portal for the actual application process.</p>
+    <p><a href="https://www.evisa.gov.zw/" target="_blank" rel="noopener">Continue to official Zimbabwe eVisa</a></p>
+</div>
+
+</form>
+</div>
+</main>
+
+<footer>
+    <strong>Zimbabwe Visa Services</strong><br>
+    Independent visa application preparation website.<br>
+    Not affiliated with the Government of Zimbabwe.<br>
+    Official immigration portal:
+    <a href="https://www.evisa.gov.zw/" target="_blank" rel="noopener">evisa.gov.zw</a>
+</footer>
+
+<script>
+document.getElementById("visaForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const arrival = new Date(this.arrival.value);
+    const departure = new Date(this.departure.value);
+
+    if (departure <= arrival) {
+        alert("Departure date must be after arrival date.");
+        return;
+    }
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+});
+</script>
+
+</body>
+</html>
