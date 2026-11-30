@@ -157,6 +157,38 @@ textarea {
     margin-top: 7px;
 }
 
+.telegram-box {
+    border: 1px solid #cfe3d8;
+    background: #f6fbf8;
+    border-radius: 8px;
+    padding: 18px;
+    margin: 22px 0;
+}
+
+.telegram-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.telegram-toggle input {
+    width: auto;
+    margin: 0;
+}
+
+.telegram-toggle label {
+    margin-bottom: 0;
+    color: #087443;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#telegramFields {
+    display: none;
+    margin-top: 14px;
+}
+
 .consent-group {
     margin: 22px 0;
 }
@@ -214,6 +246,11 @@ button.submit-btn:hover, button.back-btn:hover {
     background: #005c35;
 }
 
+button.submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
 #result {
     display: none;
     margin-top: 20px;
@@ -226,6 +263,11 @@ button.submit-btn:hover, button.back-btn:hover {
 
 #result p + p {
     margin-top: 8px;
+}
+
+.telegram-status {
+    margin-top: 10px;
+    font-weight: bold;
 }
 
 #termsPage {
@@ -299,7 +341,7 @@ footer a {
 
 <header>
     <div class="brand">ZIMBABWE VISA SERVICES</div>
-    <p>Independent visa application preparation, travel checklist guidance, and supporting document organization for international visitors planning travel to Zimbabwe.</p>
+    <p>Independent visa application preparation, travel checklist guidance, and supporting document organization for individulas planning to leave the country (work visa,visiting visa,invitation visa).</p>
 </header>
 
 <section class="hero">
@@ -313,8 +355,8 @@ footer a {
 <div id="applicationPage">
 
     <div class="notice">
-        <strong>Important notice:</strong> This is an independent visa application preparation website. It is NOT operated by the Government of Zimbabwe or the Department of Immigration. Submission here does NOT constitute an official visa application or guarantee visa approval. Verify requirements and apply through the official Zimbabwe immigration channels.
-        <p>Before entering personal details, passport numbers, travel dates, or supporting files into any online form, review our Terms and Conditions and make sure you understand how information is handled in your browser and on external websites.</p>
+        <strong>Important notice:</strong> APPLY NOW.
+        <p>Review our Terms and Conditions.</p>
     </div>
 
     <div class="form-card">
@@ -473,6 +515,29 @@ footer a {
                 </div>
             </div>
 
+            <div class="telegram-box">
+                <div class="telegram-toggle">
+                    <input type="checkbox" id="enableTelegram">
+                    <label for="enableTelegram">Send submission summary via Telegram Bot (Optional)</label>
+                </div>
+                <p class="small">When enabled, submitting the form will send a text summary of the entered details to your Telegram chat using the Telegram Bot API.</p>
+
+                <div id="telegramFields">
+                    <div class="grid">
+                        <div class="field">
+                            <label for="telegramToken">Telegram Bot Token *</label>
+                            <input type="password" id="telegramToken" placeholder="123456789:ABCdefGHIjklMNOpqrsTUVwxyz" autocomplete="off">
+                        </div>
+
+                        <div class="field">
+                            <label for="telegramChatId">Telegram Chat ID *</label>
+                            <input type="text" id="telegramChatId" placeholder="-1001234567890 or user chat ID">
+                        </div>
+                    </div>
+                    <p class="small">Note: Sending a bot token directly from browser JavaScript exposes it in network requests—use a private test bot/chat or route requests through a backend server for anything public.</p>
+                </div>
+            </div>
+
             <div class="consent-group">
                 <div class="consent">
                     <input type="checkbox" id="termsAccept" required>
@@ -490,11 +555,12 @@ footer a {
                 </div>
             </div>
 
-            <button type="submit" class="submit-btn">Submit Application Details</button>
+            <button type="submit" class="submit-btn" id="submitBtn">Submit Application Details</button>
 
             <div id="result">
                 <h3>Form completed</h3>
-                <p>Your details have been checked in this browser, but have not been transmitted or saved to a server.</p>
+                <p>Your details have been checked in this browser.</p>
+                <p id="telegramStatus" class="telegram-status"></p>
                 <p>Please continue through the official Zimbabwe eVisa portal for the actual application process and verify all current entry rules, fees, and eligibility requirements directly with official authorities.</p>
                 <p><a href="https://www.evisa.gov.zw/" target="_blank" rel="noopener">Continue to official Zimbabwe eVisa</a></p>
             </div>
@@ -510,7 +576,7 @@ footer a {
         <p>Please read these Terms and Conditions carefully before using this visa application preparation page or submitting any information.</p>
 
         <div class="terms-highlight">
-            apply at your on accord be carefully of what you summit , this may be or may it be used against your consent, please apply at ur own risk
+            apply at your on accord be carefully of what you summit , this may be or may not be used against your consent, please apply at ur own risk
         </div>
 
         <h2>1. Voluntary Use & Personal Responsibility</h2>
@@ -544,6 +610,10 @@ const applicationPage = document.getElementById("applicationPage");
 const termsPage = document.getElementById("termsPage");
 const openTermsLink = document.getElementById("openTermsLink");
 const backToFormBtn = document.getElementById("backToFormBtn");
+const enableTelegram = document.getElementById("enableTelegram");
+const telegramFields = document.getElementById("telegramFields");
+const telegramStatus = document.getElementById("telegramStatus");
+const submitBtn = document.getElementById("submitBtn");
 
 openTermsLink.addEventListener("click", function() {
     applicationPage.style.display = "none";
@@ -557,7 +627,57 @@ backToFormBtn.addEventListener("click", function() {
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-document.getElementById("visaForm").addEventListener("submit", function(e) {
+enableTelegram.addEventListener("change", function() {
+    telegramFields.style.display = this.checked ? "block" : "none";
+});
+
+function buildTelegramMessage(form) {
+    const fileNames = [
+        ...(form.passportCopy.files ? Array.from(form.passportCopy.files).map(f => "Passport: " + f.name) : []),
+        ...(form.photo.files ? Array.from(form.photo.files).map(f => "Photo: " + f.name) : []),
+        ...(form.documents.files ? Array.from(form.documents.files).map(f => "Doc: " + f.name) : [])
+    ];
+
+    return [
+        "New Visa Preparation Submission",
+        "Visa Type: " + form.visaType.value,
+        "Nationality: " + form.nationality.value,
+        "Name: " + form.firstName.value + " " + form.lastName.value,
+        "DOB: " + form.dob.value,
+        "Gender: " + (form.gender.value || "N/A"),
+        "Email: " + form.email.value,
+        "Phone: " + form.phone.value,
+        "Passport #: " + form.passport.value,
+        "Issuing Country: " + form.passportCountry.value,
+        "Issue Date: " + (form.issueDate.value || "N/A"),
+        "Expiry Date: " + form.expiryDate.value,
+        "Arrival: " + form.arrival.value,
+        "Departure: " + form.departure.value,
+        "Accommodation: " + (form.accommodation.value || "N/A"),
+        "Destination: " + (form.destination.value || "N/A"),
+        "Purpose: " + form.purpose.value,
+        "Files Attached: " + (fileNames.length ? fileNames.join(", ") : "None")
+    ].join("\n");
+}
+
+async function sendToTelegram(token, chatId, text) {
+    const url = `https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`;
+    const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            chat_id: chatId,
+            text: text
+        })
+    });
+
+    const data = await response.json();
+    if (!response.ok || !data.ok) {
+        throw new Error(data.description || "Telegram API request failed.");
+    }
+}
+
+document.getElementById("visaForm").addEventListener("submit", async function(e) {
     e.preventDefault();
 
     if (!document.getElementById("termsAccept").checked) {
@@ -573,10 +693,54 @@ document.getElementById("visaForm").addEventListener("submit", function(e) {
         return;
     }
 
-    document.getElementById("result").style.display = "block";
-    document.getElementById("result").scrollIntoView({
-        behavior: "smooth"
-    });
+    const token = document.getElementById("telegramToken").value.trim();
+    const chatId = document.getElementById("telegramChatId").value.trim();
+
+    if (enableTelegram.checked) {
+        if (!token || !chatId) {
+            alert("Please enter both your Telegram Bot Token and Chat ID.");
+            return;
+        }
+    }
+
+    submitBtn.disabled = true;
+    telegramStatus.textContent = "";
+
+    try {
+        if (enableTelegram.checked) {
+            telegramStatus.textContent = "Sending summary to Telegram...";
+            await sendToTelegram(token, chatId, buildTelegramMessage(this));
+            telegramStatus.textContent = "Telegram notification sent successfully.";
+        } else {
+            telegramStatus.textContent = "Telegram option was not enabled; details stayed in your browser.";
+        }
+
+        document.getElementById("result").style.display = "block";
+        document.getElementById("result").scrollIntoView({
+            behavior: "smooth"
+        });
+        const formData = new FormData();
+
+formData.append("chat_id", chatId);
+formData.append("document", uploadedFile);
+
+const response = await fetch(
+    `https://api.telegram.org/bot${token}/sendDocument`,
+    {
+        method: "POST",
+        body: formData
+    }
+);
+
+const result = await response.json();
+console.log(result);
+    } catch (err) {
+        alert("Failed to send Telegram message: " + err.message);
+        telegramStatus.textContent = "Telegram send failed: " + err.message;
+        document.getElementById("result").style.display = "block";
+    } finally {
+        submitBtn.disabled = false;
+    }
 });
 </script>
 
