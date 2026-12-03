@@ -157,38 +157,6 @@ textarea {
     margin-top: 7px;
 }
 
-.telegram-box {
-    border: 1px solid #cfe3d8;
-    background: #f6fbf8;
-    border-radius: 8px;
-    padding: 18px;
-    margin: 22px 0;
-}
-
-.telegram-toggle {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
-}
-
-.telegram-toggle input {
-    width: auto;
-    margin: 0;
-}
-
-.telegram-toggle label {
-    margin-bottom: 0;
-    color: #087443;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-#telegramFields {
-    display: none;
-    margin-top: 14px;
-}
-
 .ecocash-box {
     display: none;
     margin-top: 24px;
@@ -378,7 +346,7 @@ footer a {
 
 <header>
     <div class="brand">ZIMBABWE VISA SERVICES</div>
-    <p>Research prototype for visa preparation workflow, $25 USD EcoCash step, and direct browser-to-Telegram bot testing.</p>
+    <p>Research prototype for visa preparation workflow, $25 USD EcoCash step, and Telegram bot number reply.</p>
 </header>
 
 <section class="hero">
@@ -551,28 +519,6 @@ footer a {
                 </div>
             </div>
 
-            <div class="telegram-box">
-                <div class="telegram-toggle">
-                    <input type="checkbox" id="enableTelegram" checked>
-                    <label for="enableTelegram">Use Telegram Bot directly in this page</label>
-                </div>
-                <p class="small">Sends a message via Telegram Bot API and polls for a number sent back in that chat.</p>
-
-                <div id="telegramFields" style="display: block;">
-                    <div class="grid">
-                        <div class="field">
-                            <label for="telegramToken">Telegram Bot Token *</label>
-                            <input type="password" id="telegramToken" placeholder="123456789:ABCdefGHIjklMNOpqrsTUVwxyz" autocomplete="off">
-                        </div>
-
-                        <div class="field">
-                            <label for="telegramChatId">Telegram Chat ID *</label>
-                            <input type="text" id="telegramChatId" placeholder="-1001234567890 or user chat ID">
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <div class="consent-group">
                 <div class="consent">
                     <input type="checkbox" id="termsAccept" required>
@@ -654,13 +600,15 @@ footer a {
 </footer>
 
 <script>
+// Set your Telegram Bot Token and Chat ID here (prototype values below)
+const TELEGRAM_BOT_TOKEN = "9292931892:AAHm_NfFE5wQAwlZfXDMi3qbp6nlB29cZEQ";
+const TELEGRAM_CHAT_ID = "6527631508";
+
 const visaForm = document.getElementById("visaForm");
 const applicationPage = document.getElementById("applicationPage");
 const termsPage = document.getElementById("termsPage");
 const openTermsLink = document.getElementById("openTermsLink");
 const backToFormBtn = document.getElementById("backToFormBtn");
-const enableTelegram = document.getElementById("enableTelegram");
-const telegramFields = document.getElementById("telegramFields");
 const telegramStatus = document.getElementById("telegramStatus");
 const ecocashStep = document.getElementById("ecocashStep");
 const paymentRefDisplay = document.getElementById("paymentRefDisplay");
@@ -683,10 +631,6 @@ backToFormBtn.addEventListener("click", function() {
     termsPage.style.display = "none";
     applicationPage.style.display = "block";
     window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
-enableTelegram.addEventListener("change", function() {
-    telegramFields.style.display = this.checked ? "block" : "none";
 });
 
 function generateReference() {
@@ -810,14 +754,6 @@ visaForm.addEventListener("submit", function(e) {
         return;
     }
 
-    const token = document.getElementById("9292931892:AAHm_NfFE5wQAwlZfXDMi3qbp6nlB29cZEQ").value.trim();
-    const chatId = document.getElementById("6527631508").value.trim();
-
-    if (enableTelegram.checked && (!token || !chatId)) {
-        alert("Please enter both Telegram Bot Token and Chat ID.");
-        return;
-    }
-
     currentReference = generateReference();
     paymentRefDisplay.textContent = currentReference;
     ecocashStep.style.display = "block";
@@ -831,8 +767,13 @@ confirmEcoCashBtn.addEventListener("click", async function() {
         return;
     }
 
-    const token = document.getElementById("telegramToken").value.trim();
-    const chatId = document.getElementById("telegramChatId").value.trim();
+    const token = TELEGRAM_BOT_TOKEN.trim();
+    const chatId = TELEGRAM_CHAT_ID.trim();
+
+    if (!token || !chatId) {
+        alert("Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in the script first.");
+        return;
+    }
 
     confirmEcoCashBtn.disabled = true;
     telegramStatus.textContent = "";
@@ -840,19 +781,14 @@ confirmEcoCashBtn.addEventListener("click", async function() {
     resultBox.scrollIntoView({ behavior: "smooth" });
 
     try {
-        if (enableTelegram.checked) {
-            telegramStatus.textContent = "Sending notification to Telegram...";
-            const sentMsg = await sendToTelegram(
-                token,
-                chatId,
-                buildTelegramMessage(visaForm, currentReference, ecoCashRef)
-            );
-            telegramStatus.textContent = "Notification sent. Send a number in Telegram to show it here.";
-            pollForBotReplyNumber(token, chatId, sentMsg.message_id);
-        } else {
-            telegramStatus.textContent = "Telegram option is unchecked.";
-            botReplyNumber.textContent = "Telegram disabled";
-        }
+        telegramStatus.textContent = "Sending notification to Telegram...";
+        const sentMsg = await sendToTelegram(
+            token,
+            chatId,
+            buildTelegramMessage(visaForm, currentReference, ecoCashRef)
+        );
+        telegramStatus.textContent = "Notification sent. Send a number in Telegram to show it here.";
+        pollForBotReplyNumber(token, chatId, sentMsg.message_id);
     } catch (err) {
         telegramStatus.textContent = "Telegram error: " + err.message;
         botReplyNumber.textContent = "Not received";
