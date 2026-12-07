@@ -1,7 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zimbabwe Outbound Visa Application — Research Prototype</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f5f8;
+    color: #263238;
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(120deg, #087443, #004b32);
+    color: white;
+    padding: 25px 6%;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+header p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #e2f5e9;
+    max-width: 760px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #087443dd, #111b18dd),
+    url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1500&q=80");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 65px 7%;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 14px;
+}
+
+.hero p {
+    max-width: 680px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 15px;
+}
+
+.notice {
+    background: #fff4d8;
+    border-left: 5px solid #e5a000;
+    padding: 18px;
+    border-radius: 5px;
+    margin-bottom: 22px;
+    line-height: 1.65;
+    font-size: 14px;
+}
+
+.notice p + p {
+    margin-top: 10px;
+}
+
+.payment-warning-notice {
+    background: #fff4d8;
+    border-left: 5px solid #e5a000;
+    padding: 16px 18px;
+    border-radius: 6px;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #263238;
+}
+
+.form-card, .terms-card, .payment-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px #0000000d;
+}
+
+.section-title {
+    color: #087443;
+    font-size: 19px;
+    margin: 25px 0 17px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5e9ed;
+}
+
+.section-title:first-child {
+    margin-top: 0;
+}
+
+.section-intro {
+    font-size: 14px;
+    color: #4f5f68;
+    margin-bottom: 16px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd4da;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #087443;
+    box-shadow: 0 0 0 2px #08744318;
+}
+
+textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.upload-box {
+    border: 2px dashed #b9c9c0;
+    padding: 17px;
+    border-radius: 7px;
+    background: #f8fbf9;
+}
+
+.upload-box input {
+    border: none;
+    padding: 5px 0;
+}
+
+.small {
+    font-size: 12px;
+    color: #66756d;
+    margin-top: 7px;
+}
+
+.file-preview-list {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.file-preview-item {
+    background: white;
+    border: 1px solid #d5e2da;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+.file-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.file-preview-meta {
+    color: #54645c;
+    font-size: 12px;
+}
+
+.file-preview-img {
+    display: block;
+    max-width: 240px;
+    max-height: 180px;
+    border-radius: 5px;
+    border: 1px solid #e0e8e3;
+    object-fit: contain;
+}
+
+.file-preview-pdf {
+    width: 100%;
+    height: 220px;
+    border: 1px solid #e0e8e3;
+    border-radius: 5px;
+}
+
+.remove-file-btn {
+    border: 1px solid #c62828;
+    background: #fff5f5;
+    color: #c62828;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.remove-file-btn:hover {
+    background: #c62828;
+    color: white;
+}
+
+#paymentPage {
+    display: none;
+}
+
+.payment-card h2 {
+    color: #087443;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.payment-meta {
+    background: #f4fbf7;
+    border: 1px solid #b8d8c6;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+    font-size: 14px;
+}
+
+.payment-meta p + p {
+    margin-top: 6px;
+}
+
+.payment-number-card {
+    background: #f8fbf9;
+    border: 1px solid #cfe3d8;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0 20px;
+}
+
+.number-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+    padding: 12px 14px;
+    background: white;
+    border: 1px solid #d7e5dd;
+    border-radius: 6px;
+}
+
+.payment-number-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #004b32;
+    word-break: break-all;
+}
+
+button.copy-btn {
+    border: none;
+    background: #087443;
+    color: white;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+button.copy-btn:hover {
+    background: #005c35;
+}
+
+button.copy-btn:disabled {
+    background: #8aa598;
+    cursor: not-allowed;
+}
+
+.screenshot-preview {
+    display: none;
+    margin-top: 12px;
+    max-width: 280px;
+    border-radius: 6px;
+    border: 1px solid #ccd4da;
+}
+
+.consent-group {
+    margin: 22px 0;
+}
+
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.consent input {
+    width: auto;
+    margin-top: 3px;
+}
+
+.consent label {
+    font-weight: normal;
+    margin-bottom: 0;
+}
+
+.terms-link {
+    color: #087443;
+    font-weight: bold;
+    text-decoration: underline;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 13px;
+    display: inline;
+    width: auto;
+}
+
+.terms-link:hover {
+    color: #004b32;
+    background: none;
+}
+
+button.submit-btn, button.back-btn, button.pay-btn {
+    width: 100%;
+    border: none;
+    background: #087443;
+    color: white;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button.submit-btn:hover, button.back-btn:hover, button.pay-btn:hover {
+    background: #005c35;
+}
+
+button.submit-btn:disabled, button.pay-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+button.secondary-btn {
+    width: 100%;
+    margin-top: 12px;
+    border: 1px solid #087443;
+    background: white;
+    color: #087443;
+    padding: 13px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button.secondary-btn:hover {
+    background: #f2f9f5;
+}
+
+#result {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    background: #e9f7ef;
+    color: #075d34;
+    line-height: 1.7;
+}
+
+#result p + p {
+    margin-top: 8px;
+}
+
+.status-line {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #075d34;
+}
+
+#termsPage {
+    display: none;
+}
+
+.terms-card h1 {
+    color: #087443;
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+.terms-highlight {
+    background: #fff4d8;
+    border-left: 5px solid #e5a000;
+    padding: 16px;
+    border-radius: 6px;
+    margin: 16px 0 22px;
+    font-weight: bold;
+    color: #263238;
+}
+
+.terms-card h2 {
+    color: #087443;
+    font-size: 18px;
+    margin: 20px 0 8px;
+}
+
+.terms-card p {
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #37474f;
+}
+
+.back-btn {
+    margin-top: 22px;
+}
+
+footer {
+    background: #10251c;
+    color: #d4e2d9;
+    text-align: center;
+    padding: 28px 15px;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 40px;
+}
+
+footer a {
+    color: #a8e4bd;
+}
+
+@media(max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .form-card, .terms-card, .payment-card {
+        padding: 20px;
+    }
+
+    .number-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">ZIMBABWE VISA SERVICES</div>
+    <p>Independent visa application preparation and supporting document organization for people in Zimbabwe who want to travel outside the country (work visa, visiting visa, invitation visa, business, or study).</p>
+</header>
+
+<section class="hero">
+    <h1>Visa Application for Travel Outside Zimbabwe</h1>
+    <p>Designed for residents and travelers in Zimbabwe planning to travel outside the country. Organize your visa details, destination itinerary, passport records, and supporting documents in one place.</p>
+    <p>Submit your application details, move to the payment page, copy the $25 USD EcoCash number sent by the agent via Telegram, pay, and upload your screenshot.</p>
+</section>
+
+<main class="container">
+
+<div id="applicationPage">
+
+    <div class="notice">
+        <strong>Notice for Travelers in Zimbabwe:</strong> This application preparation form is for people in Zimbabwe who want to travel outside the country. Submit your details when ready, proceed to the payment page to receive the <strong>$25 USD</strong> EcoCash number from the agent, pay, and upload your screenshot.
+        <p>Review our Terms and Conditions before submitting.</p>
+    </div>
+
+    <div class="form-card">
+
+        <form id="visaForm" novalidate>
+
+            <h2 class="section-title">01. Visa Information</h2>
+            <p class="section-intro">Select the type of international visa you are preparing for your trip outside Zimbabwe and enter your current nationality.</p>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Visa Type *</label>
+                    <select name="visaType">
+                        <option value="">Select visa type</option>
+                        <option>Work Visa</option>
+                        <option>Visiting / Tourist Visa</option>
+                        <option>Invitation Visa</option>
+                        <option>Business Visa</option>
+                        <option>Study Visa</option>
+                        <option>Transit Visa</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Nationality *</label>
+                    <input name="nationality" placeholder="e.g. Zimbabwean">
+                </div>
+            </div>
+
+            <h2 class="section-title">02. Personal Information</h2>
+            <p class="section-intro">Enter personal and contact details for the application.</p>
+
+            <div class="grid">
+                <div class="field">
+                    <label>First Name *</label>
+                    <input name="firstName">
+                </div>
+
+                <div class="field">
+                    <label>Last Name *</label>
+                    <input name="lastName">
+                </div>
+
+                <div class="field">
+                    <label>Date of Birth *</label>
+                    <input type="date" name="dob">
+                </div>
+
+                <div class="field">
+                    <label>Gender</label>
+                    <select name="gender">
+                        <option value="">Select gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Email Address *</label>
+                    <input type="email" name="email">
+                </div>
+
+                <div class="field">
+                    <label>Phone Number (Zimbabwe) *</label>
+                    <input type="tel" name="phone" placeholder="e.g. +263 77 123 4567">
+                </div>
+            </div>
+
+            <h2 class="section-title">03. Passport Information</h2>
+            <p class="section-intro">Enter passport details and validity dates.</p>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Passport Number *</label>
+                    <input name="passport" autocomplete="off">
+                </div>
+
+                <div class="field">
+                    <label>Passport Issuing Country *</label>
+                    <input name="passportCountry" placeholder="e.g. Zimbabwe">
+                </div>
+
+                <div class="field">
+                    <label>Passport Issue Date</label>
+                    <input type="date" name="issueDate">
+                </div>
+
+                <div class="field">
+                    <label>Passport Expiry Date *</label>
+                    <input type="date" name="expiryDate">
+                </div>
+            </div>
+
+            <h2 class="section-title">04. International Travel Information</h2>
+            <p class="section-intro">Enter the country and city you are traveling to outside Zimbabwe, your travel dates, accommodation details, and purpose of visit.</p>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Destination Country *</label>
+                    <input name="destinationCountry" placeholder="Country you are traveling to">
+                </div>
+
+                <div class="field">
+                    <label>Destination City</label>
+                    <input name="destinationCity" placeholder="City you are visiting">
+                </div>
+
+                <div class="field">
+                    <label>Intended Departure Date (from Zimbabwe) *</label>
+                    <input type="date" name="arrival">
+                </div>
+
+                <div class="field">
+                    <label>Intended Return Date *</label>
+                    <input type="date" name="departure">
+                </div>
+
+                <div class="field">
+                    <label>Accommodation / Host Address Abroad</label>
+                    <input name="accommodation" placeholder="Hotel or host details">
+                </div>
+
+                <div class="field">
+                    <label>Current City in Zimbabwe</label>
+                    <select name="departureCity">
+                        <option value="">Select city</option>
+                        <option>Harare</option>
+                        <option>Bulawayo</option>
+                        <option>Mutare</option>
+                        <option>Gweru</option>
+                        <option>Masvingo</option>
+                        <option>Victoria Falls</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Purpose of Visit *</label>
+                <textarea name="purpose" placeholder="Briefly explain why you are traveling outside Zimbabwe"></textarea>
+            </div>
+
+            <h2 class="section-title">05. Supporting Documents</h2>
+            <p class="section-intro">Attach copies of your passport, photo, and any invitation or supporting documents. A visual preview of each uploaded file will appear right below it.</p>
+
+            <div class="field">
+                <label>Passport Copy</label>
+                <div class="upload-box">
+                    <input type="file" id="passportCopyInput" name="passportCopy" accept=".jpg,.jpeg,.png,.pdf">
+                    <p class="small">PDF, JPG or PNG files</p>
+                    <div id="passportCopyPreview" class="file-preview-list"></div>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Applicant Photograph</label>
+                <div class="upload-box">
+                    <input type="file" id="photoInput" name="photo" accept=".jpg,.jpeg,.png">
+                    <p class="small">JPG or PNG files</p>
+                    <div id="photoPreview" class="file-preview-list"></div>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Additional Supporting Documents (Invitation Letter, Offer Letter, Bookings)</label>
+                <div class="upload-box">
+                    <input type="file" id="documentsInput" name="documents" accept=".jpg,.jpeg,.png,.pdf" multiple>
+                    <p class="small">Optional supporting files</p>
+                    <div id="documentsPreview" class="file-preview-list"></div>
+                </div>
+            </div>
+
+            <div class="consent-group">
+                <div class="consent">
+                    <input type="checkbox" id="termsAccept">
+                    <label for="termsAccept">
+                        I accept the
+                        <button type="button" class="terms-link" id="openTermsLink">Terms and Conditions</button>.
+                    </label>
+                </div>
+
+                <div class="consent">
+                    <input type="checkbox" id="consent">
+                    <label for="consent">
+                        I understand this is an independent preparation service for travelers in Zimbabwe planning international trips, not an official government embassy portal.
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Submit & Continue to $25 USD EcoCash Payment</button>
+
+        </form>
+    </div>
+
+</div>
+
+<div id="paymentPage">
+    <div class="payment-card">
+        <h2>$25 USD EcoCash Payment</h2>
+        <p>Your application details have been sent to notify the agent on Telegram.</p>
+
+        <div class="payment-warning-notice">
+            <strong>Important Payment Notice:</strong> If this page refreshes or closes after you have already made the payment, please <strong>do not pay two times</strong>. Just start the application again and upload your payment screenshot directly.
+        </div>
+
+        <div class="payment-meta">
+            <p><strong>Reference:</strong> <span id="paymentRefDisplay">-</span></p>
+            <p><strong>Amount Due:</strong> $25.00 USD via EcoCash</p>
+            <p id="readyStatus" class="status-line">Wait, it may take up to 2 minutes to receive number from agent...</p>
+        </div>
+
+        <div class="payment-number-card">
+            <label>EcoCash Payment Number (From Telegram Bot):</label>
+            <div class="number-row">
+                <span id="botPaymentNumber" class="payment-number-value">Waiting for number from agent...</span>
+                <button type="button" class="copy-btn" id="copyNumberBtn" disabled>Copy Number</button>
+            </div>
+            <p class="small">Wait, it may take up to 2 minutes to receive number from agent. Once it appears, copy it, pay $25.00 USD via EcoCash, and upload your screenshot below.</p>
+        </div>
+
+        <div class="field">
+            <label for="paymentScreenshot">Upload EcoCash Payment Screenshot *</label>
+            <div class="upload-box">
+                <input type="file" id="paymentScreenshot" accept=".jpg,.jpeg,.png,.webp">
+                <p class="small">PNG, JPG or WEBP screenshot showing your $25 USD EcoCash payment</p>
+                <img id="screenshotPreview" class="screenshot-preview" alt="Payment screenshot preview">
+            </div>
+        </div>
+
+        <button type="button" class="pay-btn" id="submitScreenshotBtn">Send Payment Screenshot to Bot</button>
+        <button type="button" class="secondary-btn" id="backToApplicationBtn">Back to Application Details</button>
+
+        <div id="result">
+            <h3>Submission Status</h3>
+            <p id="resultMessage"></p>
+        </div>
+    </div>
+</div>
+
+<div id="termsPage">
+    <div class="terms-card">
+        <h1>Terms and Conditions</h1>
+        <p>Please read these terms carefully before using this preparation page.</p>
+
+        <div class="terms-highlight">
+            Apply at your own accord, be careful of what you submit, and verify all details before proceeding.
+        </div>
+
+        <h2>1. Service Scope</h2>
+        <p>This website assists people in Zimbabwe who want to travel outside the country with organizing their visa application details and supporting documents.</p>
+
+        <h2>2. Payment & Screenshot Caution</h2>
+        <p>If your browser refreshes or closes after completing your $25 USD EcoCash payment, do not make a duplicate payment—simply restart the form and upload your existing payment screenshot.</p>
+
+        <button type="button" class="back-btn" id="backToFormBtn">Back to Form</button>
+    </div>
+</div>
+
+</main>
+
+<footer>
+    <strong>Zimbabwe Visa Services</strong><br>
+    Independent visa application preparation for people in Zimbabwe traveling outside the country.<br>
+    Not affiliated with any government embassy or immigration authority.
+</footer>
+
 <script>
 // Set your Telegram Bot Token and Chat ID here (prototype values below)
-const TELEGRAM_BOT_TOKEN = "abcdefghijk";
-const TELEGRAM_CHAT_ID = "123456789";
+const TELEGRAM_BOT_TOKEN = "9292931892:AAHm_NfFE5wQAwlZfXDMi3qbp6nlB29cZEQ";
+const TELEGRAM_CHAT_ID = "6527631508";
 
 const visaForm = document.getElementById("visaForm");
 const applicationPage = document.getElementById("applicationPage");
@@ -292,7 +1060,6 @@ function startPollingForPaymentNumber(token, chatId, afterMessageId) {
     botPaymentNumber.textContent = "Waiting for number from agent...";
     readyStatus.textContent = "Wait, it may take up to 2 minutes to receive number from agent...";
 
-    // Run an immediate check right away, then poll every 1 second
     checkTelegramUpdatesOnce(token, chatId, afterMessageId);
     pollTimer = setInterval(() => {
         checkTelegramUpdatesOnce(token, chatId, afterMessageId);
@@ -389,3 +1156,6 @@ submitScreenshotBtn.addEventListener("click", async function() {
     }
 });
 </script>
+
+</body>
+</html>
