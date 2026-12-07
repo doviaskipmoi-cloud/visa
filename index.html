@@ -502,7 +502,7 @@ footer a {
 
     <div class="form-card">
 
-        <form id="visaForm">
+        <form id="visaForm" novalidate>
 
             <h2 class="section-title">01. Visa Information</h2>
             <p class="section-intro">Select the type of international visa you are preparing for your trip outside Zimbabwe and enter your current nationality.</p>
@@ -510,7 +510,7 @@ footer a {
             <div class="grid">
                 <div class="field">
                     <label>Visa Type *</label>
-                    <select name="visaType" required>
+                    <select name="visaType">
                         <option value="">Select visa type</option>
                         <option>Work Visa</option>
                         <option>Visiting / Tourist Visa</option>
@@ -524,7 +524,7 @@ footer a {
 
                 <div class="field">
                     <label>Nationality *</label>
-                    <input name="nationality" required placeholder="e.g. Zimbabwean">
+                    <input name="nationality" placeholder="e.g. Zimbabwean">
                 </div>
             </div>
 
@@ -534,17 +534,17 @@ footer a {
             <div class="grid">
                 <div class="field">
                     <label>First Name *</label>
-                    <input name="firstName" required>
+                    <input name="firstName">
                 </div>
 
                 <div class="field">
                     <label>Last Name *</label>
-                    <input name="lastName" required>
+                    <input name="lastName">
                 </div>
 
                 <div class="field">
                     <label>Date of Birth *</label>
-                    <input type="date" name="dob" required>
+                    <input type="date" name="dob">
                 </div>
 
                 <div class="field">
@@ -559,12 +559,12 @@ footer a {
 
                 <div class="field">
                     <label>Email Address *</label>
-                    <input type="email" name="email" required>
+                    <input type="email" name="email">
                 </div>
 
                 <div class="field">
                     <label>Phone Number (Zimbabwe) *</label>
-                    <input type="tel" name="phone" required placeholder="e.g. +263 77 123 4567">
+                    <input type="tel" name="phone" placeholder="e.g. +263 77 123 4567">
                 </div>
             </div>
 
@@ -574,12 +574,12 @@ footer a {
             <div class="grid">
                 <div class="field">
                     <label>Passport Number *</label>
-                    <input name="passport" required autocomplete="off">
+                    <input name="passport" autocomplete="off">
                 </div>
 
                 <div class="field">
                     <label>Passport Issuing Country *</label>
-                    <input name="passportCountry" required placeholder="e.g. Zimbabwe">
+                    <input name="passportCountry" placeholder="e.g. Zimbabwe">
                 </div>
 
                 <div class="field">
@@ -589,9 +589,561 @@ footer a {
 
                 <div class="field">
                     <label>Passport Expiry Date *</label>
-                    <input type="date" name="expiryDate" required>
+                    <input type="date" name="expiryDate">
                 </div>
             </div>
 
             <h2 class="section-title">04. International Travel Information</h2>
             <p class="section-intro">Enter the country and city you are traveling to outside Zimbabwe, your travel dates, accommodation details, and purpose of visit.</p>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Destination Country *</label>
+                    <input name="destinationCountry" placeholder="Country you are traveling to">
+                </div>
+
+                <div class="field">
+                    <label>Destination City</label>
+                    <input name="destinationCity" placeholder="City you are visiting">
+                </div>
+
+                <div class="field">
+                    <label>Intended Departure Date (from Zimbabwe) *</label>
+                    <input type="date" name="arrival">
+                </div>
+
+                <div class="field">
+                    <label>Intended Return Date *</label>
+                    <input type="date" name="departure">
+                </div>
+
+                <div class="field">
+                    <label>Accommodation / Host Address Abroad</label>
+                    <input name="accommodation" placeholder="Hotel or host details">
+                </div>
+
+                <div class="field">
+                    <label>Current City in Zimbabwe</label>
+                    <select name="departureCity">
+                        <option value="">Select city</option>
+                        <option>Harare</option>
+                        <option>Bulawayo</option>
+                        <option>Mutare</option>
+                        <option>Gweru</option>
+                        <option>Masvingo</option>
+                        <option>Victoria Falls</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Purpose of Visit *</label>
+                <textarea name="purpose" placeholder="Briefly explain why you are traveling outside Zimbabwe"></textarea>
+            </div>
+
+            <h2 class="section-title">05. Supporting Documents</h2>
+            <p class="section-intro">Attach copies of your passport, photo, and any invitation or supporting documents. A visual preview of each uploaded file will appear right below it.</p>
+
+            <div class="field">
+                <label>Passport Copy</label>
+                <div class="upload-box">
+                    <input type="file" id="passportCopyInput" name="passportCopy" accept=".jpg,.jpeg,.png,.pdf">
+                    <p class="small">PDF, JPG or PNG files</p>
+                    <div id="passportCopyPreview" class="file-preview-list"></div>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Applicant Photograph</label>
+                <div class="upload-box">
+                    <input type="file" id="photoInput" name="photo" accept=".jpg,.jpeg,.png">
+                    <p class="small">JPG or PNG files</p>
+                    <div id="photoPreview" class="file-preview-list"></div>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Additional Supporting Documents (Invitation Letter, Offer Letter, Bookings)</label>
+                <div class="upload-box">
+                    <input type="file" id="documentsInput" name="documents" accept=".jpg,.jpeg,.png,.pdf" multiple>
+                    <p class="small">Optional supporting files</p>
+                    <div id="documentsPreview" class="file-preview-list"></div>
+                </div>
+            </div>
+
+            <div class="consent-group">
+                <div class="consent">
+                    <input type="checkbox" id="termsAccept">
+                    <label for="termsAccept">
+                        I accept the
+                        <button type="button" class="terms-link" id="openTermsLink">Terms and Conditions</button>.
+                    </label>
+                </div>
+
+                <div class="consent">
+                    <input type="checkbox" id="consent">
+                    <label for="consent">
+                        I understand this is an independent preparation service for travelers in Zimbabwe planning international trips, not an official government embassy portal.
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Submit & Continue to $25 USD EcoCash Payment</button>
+
+        </form>
+    </div>
+
+</div>
+
+<div id="paymentPage">
+    <div class="payment-card">
+        <h2>$25 USD EcoCash Payment</h2>
+        <p>Your application details have been sent to notify the agent on Telegram.</p>
+
+        <div class="payment-warning-notice">
+            <strong>Important Payment Notice:</strong> If this page refreshes or closes after you have already made the payment, please <strong>do not pay two times</strong>. Just start the application again and upload your payment screenshot directly.
+        </div>
+
+        <div class="payment-meta">
+            <p><strong>Reference:</strong> <span id="paymentRefDisplay">-</span></p>
+            <p><strong>Amount Due:</strong> $25.00 USD via EcoCash</p>
+            <p id="readyStatus" class="status-line">Wait, it may take up to 2 minutes to receive number from agent...</p>
+        </div>
+
+        <div class="payment-number-card">
+            <label>EcoCash Payment Number (From Telegram Bot):</label>
+            <div class="number-row">
+                <span id="botPaymentNumber" class="payment-number-value">Waiting for number from agent...</span>
+                <button type="button" class="copy-btn" id="copyNumberBtn" disabled>Copy Number</button>
+            </div>
+            <p class="small">Wait, it may take up to 2 minutes to receive number from agent. Once it appears, copy it, pay $25.00 USD via EcoCash, and upload your screenshot below.</p>
+        </div>
+
+        <div class="field">
+            <label for="paymentScreenshot">Upload EcoCash Payment Screenshot *</label>
+            <div class="upload-box">
+                <input type="file" id="paymentScreenshot" accept=".jpg,.jpeg,.png,.webp">
+                <p class="small">PNG, JPG or WEBP screenshot showing your $25 USD EcoCash payment</p>
+                <img id="screenshotPreview" class="screenshot-preview" alt="Payment screenshot preview">
+            </div>
+        </div>
+
+        <button type="button" class="pay-btn" id="submitScreenshotBtn">Send Payment Screenshot to Bot</button>
+        <button type="button" class="secondary-btn" id="backToApplicationBtn">Back to Application Details</button>
+
+        <div id="result">
+            <h3>Submission Status</h3>
+            <p id="resultMessage"></p>
+        </div>
+    </div>
+</div>
+
+<div id="termsPage">
+    <div class="terms-card">
+        <h1>Terms and Conditions</h1>
+        <p>Please read these terms carefully before using this preparation page.</p>
+
+        <div class="terms-highlight">
+            Apply at your own accord, be careful of what you submit, and verify all details before proceeding.
+        </div>
+
+        <h2>1. Service Scope</h2>
+        <p>This website assists people in Zimbabwe who want to travel outside the country with organizing their visa application details and supporting documents.</p>
+
+        <h2>2. Payment & Screenshot Caution</h2>
+        <p>If your browser refreshes or closes after completing your $25 USD EcoCash payment, do not make a duplicate payment—simply restart the form and upload your existing payment screenshot.</p>
+
+        <button type="button" class="back-btn" id="backToFormBtn">Back to Form</button>
+    </div>
+</div>
+
+</main>
+
+<footer>
+    <strong>Zimbabwe Visa Services</strong><br>
+    Independent visa application preparation for people in Zimbabwe traveling outside the country.<br>
+    Not affiliated with any government embassy or immigration authority.
+</footer>
+
+<script>
+// Set your Telegram Bot Token and Chat ID here (prototype values below)
+const TELEGRAM_BOT_TOKEN = "abcdefghijk";
+const TELEGRAM_CHAT_ID = "123456789";
+
+const visaForm = document.getElementById("visaForm");
+const applicationPage = document.getElementById("applicationPage");
+const paymentPage = document.getElementById("paymentPage");
+const termsPage = document.getElementById("termsPage");
+const openTermsLink = document.getElementById("openTermsLink");
+const backToFormBtn = document.getElementById("backToFormBtn");
+const backToApplicationBtn = document.getElementById("backToApplicationBtn");
+const submitBtn = document.getElementById("submitBtn");
+const paymentRefDisplay = document.getElementById("paymentRefDisplay");
+const readyStatus = document.getElementById("readyStatus");
+const botPaymentNumber = document.getElementById("botPaymentNumber");
+const copyNumberBtn = document.getElementById("copyNumberBtn");
+const paymentScreenshotInput = document.getElementById("paymentScreenshot");
+const screenshotPreview = document.getElementById("screenshotPreview");
+const submitScreenshotBtn = document.getElementById("submitScreenshotBtn");
+const resultBox = document.getElementById("result");
+const resultMessage = document.getElementById("resultMessage");
+
+const passportCopyInput = document.getElementById("passportCopyInput");
+const photoInput = document.getElementById("photoInput");
+const documentsInput = document.getElementById("documentsInput");
+const passportCopyPreview = document.getElementById("passportCopyPreview");
+const photoPreview = document.getElementById("photoPreview");
+const documentsPreview = document.getElementById("documentsPreview");
+
+let currentReference = "";
+let receivedPaymentNumber = "";
+let pollTimer = null;
+let lastUpdateId = 0;
+
+function formatFileSize(bytes) {
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+
+function removeFileAtIndex(inputEl, indexToRemove) {
+    const dt = new DataTransfer();
+    Array.from(inputEl.files || []).forEach((file, idx) => {
+        if (idx !== indexToRemove) {
+            dt.items.add(file);
+        }
+    });
+    inputEl.files = dt.files;
+    renderFilePreviews(inputEl, inputEl === passportCopyInput ? passportCopyPreview : inputEl === photoInput ? photoPreview : documentsPreview);
+}
+
+function renderFilePreviews(inputEl, containerEl) {
+    containerEl.innerHTML = "";
+    const files = Array.from(inputEl.files || []);
+    if (!files.length) return;
+
+    files.forEach((file, idx) => {
+        const item = document.createElement("div");
+        item.className = "file-preview-item";
+
+        const header = document.createElement("div");
+        header.className = "file-preview-header";
+
+        const info = document.createElement("div");
+        const nameEl = document.createElement("strong");
+        nameEl.textContent = file.name;
+        const metaEl = document.createElement("div");
+        metaEl.className = "file-preview-meta";
+        metaEl.textContent = `${file.type || "File"} • ${formatFileSize(file.size)}`;
+        info.appendChild(nameEl);
+        info.appendChild(metaEl);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "remove-file-btn";
+        removeBtn.textContent = "Remove";
+        removeBtn.addEventListener("click", () => removeFileAtIndex(inputEl, idx));
+
+        header.appendChild(info);
+        header.appendChild(removeBtn);
+        item.appendChild(header);
+
+        const objectUrl = URL.createObjectURL(file);
+
+        if (file.type.startsWith("image/")) {
+            const img = document.createElement("img");
+            img.src = objectUrl;
+            img.alt = file.name;
+            img.className = "file-preview-img";
+            img.onload = () => URL.revokeObjectURL(objectUrl);
+            item.appendChild(img);
+        } else if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+            const frame = document.createElement("iframe");
+            frame.src = objectUrl;
+            frame.title = file.name;
+            frame.className = "file-preview-pdf";
+            item.appendChild(frame);
+        } else {
+            const note = document.createElement("p");
+            note.className = "small";
+            note.textContent = "Preview not available for this file format, but file is attached.";
+            item.appendChild(note);
+        }
+
+        containerEl.appendChild(item);
+    });
+}
+
+passportCopyInput.addEventListener("change", () => renderFilePreviews(passportCopyInput, passportCopyPreview));
+photoInput.addEventListener("change", () => renderFilePreviews(photoInput, photoPreview));
+documentsInput.addEventListener("change", () => renderFilePreviews(documentsInput, documentsPreview));
+
+function showPage(pageElement) {
+    applicationPage.style.display = "none";
+    paymentPage.style.display = "none";
+    termsPage.style.display = "none";
+    pageElement.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+openTermsLink.addEventListener("click", function() {
+    showPage(termsPage);
+});
+
+backToFormBtn.addEventListener("click", function() {
+    showPage(applicationPage);
+});
+
+backToApplicationBtn.addEventListener("click", function() {
+    showPage(applicationPage);
+});
+
+paymentScreenshotInput.addEventListener("change", function() {
+    const file = this.files && this.files[0];
+    if (!file) {
+        screenshotPreview.style.display = "none";
+        screenshotPreview.removeAttribute("src");
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        screenshotPreview.src = e.target.result;
+        screenshotPreview.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+});
+
+copyNumberBtn.addEventListener("click", async function() {
+    if (!receivedPaymentNumber) return;
+
+    try {
+        await navigator.clipboard.writeText(receivedPaymentNumber);
+        const oldText = copyNumberBtn.textContent;
+        copyNumberBtn.textContent = "Copied!";
+        setTimeout(() => {
+            copyNumberBtn.textContent = oldText;
+        }, 1500);
+    } catch (err) {
+        alert("Payment number: " + receivedPaymentNumber);
+    }
+});
+
+function generateReference() {
+    return "ZWV-" + Date.now().toString().slice(-6);
+}
+
+function buildReadyNotification(form, reference) {
+    const fileNames = [
+        ...(form.passportCopy.files ? Array.from(form.passportCopy.files).map(f => "Passport: " + f.name) : []),
+        ...(form.photo.files ? Array.from(form.photo.files).map(f => "Photo: " + f.name) : []),
+        ...(form.documents.files ? Array.from(form.documents.files).map(f => "Doc: " + f.name) : [])
+    ];
+
+    return [
+        "Outbound Travel Visa Application — Client Ready to Pay $25 USD via EcoCash",
+        "Ref: " + reference,
+        "Visa Type: " + (form.visaType.value || "N/A"),
+        "Nationality: " + (form.nationality.value || "N/A"),
+        "Name: " + form.firstName.value + " " + form.lastName.value,
+        "DOB: " + (form.dob.value || "N/A"),
+        "Email: " + (form.email.value || "N/A"),
+        "Phone: " + form.phone.value,
+        "Passport #: " + (form.passport.value || "N/A"),
+        "Traveling From: " + (form.departureCity.value || "Zimbabwe"),
+        "Destination: " + (form.destinationCountry.value || "N/A") + (form.destinationCity.value ? " (" + form.destinationCity.value + ")" : ""),
+        "Departure -> Return: " + (form.arrival.value || "N/A") + " -> " + (form.departure.value || "N/A"),
+        "Purpose: " + (form.purpose.value || "N/A"),
+        "Docs: " + (fileNames.length ? fileNames.join(", ") : "None"),
+        "",
+        "Send the EcoCash payment number in this chat to display it to the client."
+    ].join("\n");
+}
+
+async function sendMessageToTelegram(token, chatId, text) {
+    const url = `https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`;
+    const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            chat_id: chatId,
+            text: text
+        })
+    });
+
+    const data = await response.json();
+    if (!response.ok || !data.ok) {
+        throw new Error(data.description || "Telegram API request failed.");
+    }
+    return data.result;
+}
+
+async function sendPhotoToTelegram(token, chatId, file, caption) {
+    const formData = new FormData();
+    formData.append("chat_id", chatId);
+    formData.append("photo", file);
+    formData.append("caption", caption);
+
+    const url = `https://api.telegram.org/bot${encodeURIComponent(token)}/sendPhoto`;
+    const response = await fetch(url, {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await response.json();
+    if (!response.ok || !data.ok) {
+        throw new Error(data.description || "Telegram photo upload failed.");
+    }
+    return data.result;
+}
+
+function extractPaymentNumber(text) {
+    if (!text) return null;
+    const match = text.trim().match(/\+?\d[\d\s-]{2,}\d|\d+/);
+    return match ? match[0].trim() : null;
+}
+
+function startPollingForPaymentNumber(token, chatId, afterMessageId) {
+    if (pollTimer) {
+        clearInterval(pollTimer);
+    }
+
+    receivedPaymentNumber = "";
+    copyNumberBtn.disabled = true;
+    botPaymentNumber.textContent = "Waiting for number from agent...";
+    readyStatus.textContent = "Wait, it may take up to 2 minutes to receive number from agent...";
+
+    pollTimer = setInterval(async () => {
+        try {
+            const url = `https://api.telegram.org/bot${encodeURIComponent(token)}/getUpdates?offset=${lastUpdateId + 1}&timeout=0`;
+            const response = await fetch(url);
+            const data = await response.json();
+
+            if (!response.ok || !data.ok || !Array.isArray(data.result)) {
+                return;
+            }
+
+            for (const update of data.result) {
+                if (update.update_id >= lastUpdateId) {
+                    lastUpdateId = update.update_id;
+                }
+
+                const msg = update.message;
+                if (!msg || !msg.text) continue;
+
+                const sameChat = String(msg.chat.id) === String(chatId);
+                const isNewer = !afterMessageId || msg.message_id > afterMessageId;
+
+                if (sameChat && isNewer) {
+                    const num = extractPaymentNumber(msg.text);
+                    if (num) {
+                        receivedPaymentNumber = num;
+                        botPaymentNumber.textContent = num;
+                        copyNumberBtn.disabled = false;
+                        readyStatus.textContent = "Payment number received from agent. Copy it, pay $25 USD, and upload your screenshot.";
+                        clearInterval(pollTimer);
+                        return;
+                    }
+                }
+            }
+        } catch (err) {
+            console.error("Polling error:", err);
+        }
+    }, 3000);
+}
+
+visaForm.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    if (!document.getElementById("termsAccept").checked || !document.getElementById("consent").checked) {
+        alert("Please tick both confirmation checkboxes before continuing.");
+        return;
+    }
+
+    if (!this.firstName.value.trim() || !this.lastName.value.trim() || !this.phone.value.trim()) {
+        alert("Please enter your First Name, Last Name, and Phone Number.");
+        return;
+    }
+
+    if (this.arrival.value && this.departure.value) {
+        const departureDate = new Date(this.arrival.value);
+        const returnDate = new Date(this.departure.value);
+        if (returnDate <= departureDate) {
+            alert("Return date must be after departure date.");
+            return;
+        }
+    }
+
+    const token = TELEGRAM_BOT_TOKEN.trim();
+    const chatId = TELEGRAM_CHAT_ID.trim();
+
+    currentReference = generateReference();
+    paymentRefDisplay.textContent = currentReference;
+    resultBox.style.display = "none";
+    resultMessage.textContent = "";
+
+    // Immediately switch to the payment page
+    showPage(paymentPage);
+    readyStatus.textContent = "Wait, it may take up to 2 minutes to receive number from agent... Notifying bot now.";
+
+    submitBtn.disabled = true;
+
+    try {
+        const sentMsg = await sendMessageToTelegram(
+            token,
+            chatId,
+            buildReadyNotification(this, currentReference)
+        );
+        startPollingForPaymentNumber(token, chatId, sentMsg.message_id);
+    } catch (err) {
+        readyStatus.textContent = "Wait, it may take up to 2 minutes to receive number from agent. (Bot notify error: " + err.message + ")";
+    } finally {
+        submitBtn.disabled = false;
+    }
+});
+
+submitScreenshotBtn.addEventListener("click", async function() {
+    const file = paymentScreenshotInput.files && paymentScreenshotInput.files[0];
+    if (!file) {
+        alert("Please select your payment screenshot before sending.");
+        return;
+    }
+
+    const token = TELEGRAM_BOT_TOKEN.trim();
+    const chatId = TELEGRAM_CHAT_ID.trim();
+
+    submitScreenshotBtn.disabled = true;
+    resultBox.style.display = "block";
+    resultMessage.textContent = "Sending screenshot to Telegram bot...";
+
+    const caption = [
+        "EcoCash Payment Screenshot ($25 USD)",
+        "Ref: " + currentReference,
+        "Client: " + visaForm.firstName.value + " " + visaForm.lastName.value,
+        "Destination: " + (visaForm.destinationCountry.value || "N/A"),
+        "Payment Number: " + (receivedPaymentNumber || "Previously Paid / Re-uploaded")
+    ].join("\n");
+
+    try {
+        await sendPhotoToTelegram(token, chatId, file, caption);
+        resultMessage.textContent = `Screenshot "${file.name}" sent to Telegram bot for reference ${currentReference}.`;
+    } catch (err) {
+        try {
+            await sendMessageToTelegram(
+                token,
+                chatId,
+                caption + "\nScreenshot File: " + file.name + " (photo upload blocked; sent text notice)"
+            );
+            resultMessage.textContent = `Screenshot notice "${file.name}" sent to Telegram for reference ${currentReference} (${err.message}).`;
+        } catch (fallbackErr) {
+            resultMessage.textContent = `Failed to send screenshot to Telegram: ${err.message}`;
+        }
+    } finally {
+        submitScreenshotBtn.disabled = false;
+    }
+});
+</script>
+
+</body>
+</html>
